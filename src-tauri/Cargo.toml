@@ -1,0 +1,46 @@
+[package]
+name = "meetnote"
+version = "0.1.0"
+description = "MeetNote — Personal AI Meeting Notetaker for Windows"
+authors = ["you"]
+edition = "2024"
+
+[lib]
+name = "meetnote_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54.1", features = ["full"] }
+reqwest = { version = "0.13.5", features = ["charset", "http2", "json", "multipart", "native-tls", "stream", "system-proxy"], default-features = false }
+futures-util = "0.3.34"
+wasapi = "0.28.0"
+hound = "3.5.1"
+earshot = "2.0.0"
+whisper-rs = "0.16"
+rusqlite = { version = "0.43.0", features = ["bundled", "chrono"] }
+keyring = { version = "3", features = ["windows-native"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+chrono = { version = "0.4.45", features = ["serde"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+
+# Optimize DSP & VAD execution speed even during `npm run tauri dev`
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
